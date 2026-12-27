@@ -1,0 +1,31 @@
+{
+  "defaults": {
+    "active": true,
+    "schema": "bronze",
+    "page_size": 5000,
+    "overlap_minutes": 5,
+    "max_tries": 5,
+    "first_load_rows": 1000,
+    "start_days_back": 4,
+    "secret_scope": "nyc_open_data",
+    "secret_key": "app_token"
+  },
+  "sources": [
+    {
+      "name": "nyc_311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+      "table": "nyc_311_requests",
+      "key": "unique_key",
+      "columns": [
+        "unique_key",
+        "created_date",
+        "closed_date",
+        "agency",
+        "complaint_type",
+        "descriptor",
+        "borough",
+        "status"
+      ]
+    }
+  ]
+}
